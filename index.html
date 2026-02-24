@@ -3,26 +3,826 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Google Analytics -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-PGQK4PW8XK"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+        gtag('config', 'G-PGQK4PW8XK');
+    </script>
+
     <link rel="stylesheet" href="src/index/index.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
-    <title>Distorted Signal</title>
+    <title>Raymon's Portfolio</title>
 </head>
 <body>
-    <div class="cursor"></div>
-    <div class="glitch-overlay"></div>
-    
-    <div class="content">
-        <a href="home.html" class="link-item" data-text="Projects">
-            <span class="link-label" data-text="Projects">Projects</span>
-        </a>
-        
-        <a href="https://github.com/RaymonDev" target="_blank" class="link-item" data-text="GitHub">
-            <span class="link-label" data-text="GitHub">GitHub</span>
-        </a>
+
+<!-- ==================== BOOT SCREEN ==================== -->
+<div id="boot-screen">
+    <div class="boot-dialog">
+        <div class="boot-dialog-title-bar">
+            <span>Welcome</span>
+            <div class="boot-dialog-close">x</div>
+        </div>
+        <div class="boot-dialog-body">
+            <div class="boot-status-text">Loading Design...</div>
+            <div class="boot-progress-track">
+                <div class="boot-progress-bar" id="boot-bar"></div>
+            </div>
+            <div class="boot-dialog-footer">
+                <button class="boot-btn">Cancel</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ==================== SHUTDOWN SCREEN ==================== -->
+<div id="shutdown-screen">
+    <div class="sd-wrap">
+        <div class="sd-text" id="sd-text"></div>
+        <button class="sd-boot-btn" id="sd-boot-btn">Boot</button>
+    </div>
+</div>
+
+<!-- ==================== DESKTOP ==================== -->
+<div id="desktop">
+    <!-- Selection box for drag-select -->
+    <div id="selection-box"></div>
+
+    <!-- Desktop Icons -->
+    <div id="desktop-icons">
+
+        <!-- My Computer -->
+        <div class="desktop-icon" data-action="open-mycomputer" ondragstart="return false">
+            <div class="icon-img-wrap">
+                <img src="src/images/win98_icons/windows98-icons/png/computer_explorer-5.png" alt="My Computer">
+            </div>
+            <span class="icon-label">My Computer</span>
+        </div>
+
+        <!-- Recycle Bin -->
+        <div class="desktop-icon" data-action="open-recyclebin" ondragstart="return false">
+            <div class="icon-img-wrap">
+                <img src="src/images/win98_icons/windows98-icons/png/recycle_bin_empty-0.png" alt="Recycle Bin">
+            </div>
+            <span class="icon-label">Recycle Bin</span>
+        </div>
+
+        <!-- My Documents -->
+        <div class="desktop-icon" data-action="open-mydocuments" ondragstart="return false">
+            <div class="icon-img-wrap">
+                <img src="src/images/win98_icons/windows98-icons/png/directory_open_file_mydocs-0.png" alt="My Documents">
+            </div>
+            <span class="icon-label">My Documents</span>
+        </div>
+
+        <!-- Camera -->
+        <div class="desktop-icon" data-action="open-camera" ondragstart="return false">
+            <div class="icon-img-wrap">
+                <img src="src/images/win98_icons/windows98-icons/png/camera-0.png" alt="Camera">
+            </div>
+            <span class="icon-label">Camera</span>
+        </div>
+
+        <!-- Minesweeper -->
+        <div class="desktop-icon" data-action="open-minesweeper" ondragstart="return false">
+            <div class="icon-img-wrap">
+                <img src="src/images/win98_icons/windows98-icons/png/minesweeper-0.png" alt="Minesweeper">
+            </div>
+            <span class="icon-label">Minesweeper</span>
+        </div>
+
+        <!-- Internet Explorer -->
+        <div class="desktop-icon" data-action="open-ie" ondragstart="return false">
+            <div class="icon-img-wrap">
+                <img src="src/images/win98_icons/windows98-icons/png/msie1-0.png" alt="Internet Explorer">
+            </div>
+            <span class="icon-label">Internet Explorer</span>
+        </div>
+
+        <!-- Notepad -->
+        <div class="desktop-icon" data-action="open-notepad" ondragstart="return false">
+            <div class="icon-img-wrap">
+                <img src="src/images/win98_icons/windows98-icons/png/notepad-0.png" alt="Notepad">
+            </div>
+            <span class="icon-label">Notepad</span>
+        </div>
+
+        <!-- === PROJECT FOLDERS === -->
+
+        <!-- Portfolio -->
+        <div class="desktop-icon" data-action="open-link" data-url="https://raymondev.github.io/raymondevdotcom/" ondragstart="return false">
+            <div class="icon-img-wrap">
+                <img src="src/images/win98_icons/windows98-icons/png/directory_closed-4.png" alt="Portfolio">
+            </div>
+            <span class="icon-label">Portfolio</span>
+        </div>
+
+        <!-- Wave Matcher -->
+        <div class="desktop-icon" data-action="open-link" data-url="game.html" ondragstart="return false">
+            <div class="icon-img-wrap">
+                <img src="src/images/win98_icons/windows98-icons/png/directory_closed-4.png" alt="Wave Matcher">
+            </div>
+            <span class="icon-label">Wave Matcher</span>
+        </div>
+
+        <!-- Network Viz -->
+        <div class="desktop-icon" data-action="open-link" data-url="https://github.com/RaymonDev/traceroutemap" ondragstart="return false">
+            <div class="icon-img-wrap">
+                <img src="src/images/win98_icons/windows98-icons/png/directory_closed-4.png" alt="Network Viz">
+            </div>
+            <span class="icon-label">Network Viz</span>
+        </div>
+
+        <!-- Snippets Vault -->
+        <div class="desktop-icon" data-action="open-link" data-url="https://github.com/RaymonDev/SnippetsVault" ondragstart="return false">
+            <div class="icon-img-wrap">
+                <img src="src/images/win98_icons/windows98-icons/png/directory_closed-4.png" alt="Snippets Vault">
+            </div>
+            <span class="icon-label">Snippets Vault</span>
+        </div>
+
+        <!-- WiFi Scanner -->
+        <div class="desktop-icon" data-action="open-link" data-url="https://github.com/RaymonDev/wifi-network-scanner" ondragstart="return false">
+            <div class="icon-img-wrap">
+                <img src="src/images/win98_icons/windows98-icons/png/directory_closed-4.png" alt="WiFi Scanner">
+            </div>
+            <span class="icon-label">WiFi Scanner</span>
+        </div>
+
+        <!-- PyReqs -->
+        <div class="desktop-icon" data-action="open-link" data-url="https://github.com/RaymonDev/pyreqs" ondragstart="return false">
+            <div class="icon-img-wrap">
+                <img src="src/images/win98_icons/windows98-icons/png/directory_closed-4.png" alt="PyReqs">
+            </div>
+            <span class="icon-label">PyReqs</span>
+        </div>
+
+        <!-- ChessBot -->
+        <div class="desktop-icon" data-action="open-link" data-url="https://github.com/RaymonDev/ChessBot" ondragstart="return false">
+            <div class="icon-img-wrap">
+                <img src="src/images/win98_icons/windows98-icons/png/directory_closed-4.png" alt="ChessBot">
+            </div>
+            <span class="icon-label">ChessBot</span>
+        </div>
+
+        <!-- 21 Guesses -->
+        <div class="desktop-icon" data-action="open-link" data-url="https://21guesses.com/" ondragstart="return false">
+            <div class="icon-img-wrap">
+                <img src="src/images/win98_icons/windows98-icons/png/directory_closed-4.png" alt="21 Guesses">
+            </div>
+            <span class="icon-label">21 Guesses</span>
+        </div>
+
+        <!-- SMEG -->
+        <div class="desktop-icon" data-action="open-link" data-url="smeg_retro.html" ondragstart="return false">
+            <div class="icon-img-wrap">
+                <img src="src/images/win98_icons/windows98-icons/png/directory_closed-4.png" alt="SMEG">
+            </div>
+            <span class="icon-label">SMEG</span>
+        </div>
+
+        <!-- todo.txt -->
+        <div class="desktop-icon" data-action="open-file" data-file="todo" ondragstart="return false">
+            <div class="icon-img-wrap">
+                <img src="src/images/win98_icons/windows98-icons/png/notepad_file-0.png" alt="Text File">
+            </div>
+            <span class="icon-label">todo.txt</span>
+        </div>
+
+        <!-- readme.txt -->
+        <div class="desktop-icon" data-action="open-file" data-file="readme" ondragstart="return false">
+            <div class="icon-img-wrap">
+                <img src="src/images/win98_icons/windows98-icons/png/notepad_file-0.png" alt="Text File">
+            </div>
+            <span class="icon-label">readme.txt</span>
+        </div>
+
     </div>
 
-    <script src="src/index/index.js"></script>
+    <!-- ==================== WINDOWS ==================== -->
+
+    <!-- Picture Window (open on load) -->
+    <div class="window" id="window-picture" data-win-id="picture" style="width:360px;height:440px;top:50px;right:30px;left:auto;z-index:100;">
+        <div class="title-bar">
+            <div class="title-bar-icon">
+                <img src="src/images/win98_icons/windows98-icons/png/image_old_jpeg-0.png" alt="Picture">
+            </div>
+            <span class="title-bar-text">picture.png - Image Preview</span>
+            <div class="title-bar-controls">
+                <button class="win-minimize" title="Minimize">_</button>
+                <button class="win-maximize" title="Maximize">□</button>
+                <button class="win-close" title="Close">×</button>
+            </div>
+        </div>
+        <div class="menu-bar">
+            <span class="menu-bar-item"><u>F</u>ile</span>
+            <span class="menu-bar-item"><u>E</u>dit</span>
+            <span class="menu-bar-item"><u>V</u>iew</span>
+            <span class="menu-bar-item"><u>H</u>elp</span>
+        </div>
+        <div class="window-body picture-body">
+            <div class="picture-container">
+                <img src="src/images/picture.png" alt="My Picture" onerror="this.style.display='none';this.parentNode.innerHTML='<div style=\'text-align:center;padding:40px;color:#808080;\'>📷<br><br>picture.png<br>Image not found</div>';">
+            </div>
+            <div class="picture-caption">RaymonDev</div>
+        </div>
+        <div class="status-bar">
+            <div class="status-bar-field">picture.png</div>
+        </div>
+    </div>
+
+    <!-- System Properties / About Window (hidden by default) -->
+    <div class="window hidden" id="window-about" data-win-id="about" style="width:380px;height:auto;top:100px;left:150px;z-index:9999;">
+        <div class="title-bar">
+            <div class="title-bar-icon">
+                <img src="src/images/win98_icons/windows98-icons/png/computer_explorer_cool-0.png" alt="System">
+            </div>
+            <span class="title-bar-text">System Properties</span>
+            <div class="title-bar-controls">
+                <button class="win-close" onclick="window.closeWindow('about')">×</button>
+            </div>
+        </div>
+        <div class="window-body">
+            <div class="contact-tab-container">
+                <div class="contact-general-tab">
+                    <div class="contact-icon-large">
+                        <img src="src/images/win98_icons/windows98-icons/png/computer_explorer_cool-0.png" alt="System" style="width:32px;height:32px;">
+                    </div>
+                    <div class="contact-info-list" style="margin-left: 20px;">
+                        <p><strong>System:</strong></p>
+                        <p>RaymonDev OS</p>
+                        <p>Web Desktop Environment</p>
+                        <p>Version 4.10.1998</p>
+                        <br>
+                        <p><strong>Registered to:</strong></p>
+                        <p>RaymonDev</p>
+                        <p><a href="https://distortedsignal.com" target="_blank">distortedsignal.com</a></p>
+                        <br>
+                        <p><strong>Computer:</strong></p>
+                        <p>AuthenticAMD</p>
+                        <p>GitHub: <a href="https://github.com/RaymonDev" target="_blank">RaymonDev</a></p>
+                        <p>128.0MB RAM</p>
+                    </div>
+                </div>
+            </div>
+            <div class="win98-btn-row">
+                <button class="win98-btn" onclick="window.closeWindow('about')">OK</button>
+            </div>
+        </div>
+        <div class="status-bar">
+            <div class="status-bar-field">Contact details loaded</div>
+        </div>
+    </div>
+
+    <!-- Notepad Window (hidden) -->
+    <div class="window hidden" id="window-notepad" data-win-id="notepad" style="width:500px;height:380px;top:60px;left:200px;z-index:99;">
+        <div class="title-bar">
+            <div class="title-bar-icon">
+                <img src="src/images/win98_icons/windows98-icons/png/notepad-0.png" alt="Notepad">
+            </div>
+            <span class="title-bar-text">Untitled - Notepad</span>
+            <div class="title-bar-controls">
+                <button class="win-minimize" title="Minimize">_</button>
+                <button class="win-maximize" title="Maximize">□</button>
+                <button class="win-close" title="Close">×</button>
+            </div>
+        </div>
+        <div class="menu-bar">
+            <span class="menu-bar-item"><u>F</u>ile</span>
+            <span class="menu-bar-item"><u>E</u>dit</span>
+            <span class="menu-bar-item">F<u>o</u>rmat</span>
+            <span class="menu-bar-item"><u>V</u>iew</span>
+            <span class="menu-bar-item"><u>H</u>elp</span>
+        </div>
+        <div class="window-body" style="margin:0;border:none;box-shadow:none;">
+            <textarea class="win-textarea" placeholder="Start typing..." spellcheck="false"></textarea>
+        </div>
+    </div>
+
+    <!-- Internet Explorer Window (hidden) -->
+    <div class="window hidden" id="window-ie" data-win-id="ie" style="width:640px;height:480px;top:30px;left:150px;z-index:99;">
+        <div class="title-bar">
+            <div class="title-bar-icon">
+                <img src="src/images/win98_icons/windows98-icons/png/msie1-0.png" alt="IE">
+            </div>
+            <span class="title-bar-text">Microsoft Internet Explorer</span>
+            <div class="title-bar-controls">
+                <button class="win-minimize" title="Minimize">_</button>
+                <button class="win-maximize" title="Maximize">□</button>
+                <button class="win-close" title="Close">×</button>
+            </div>
+        </div>
+        <div class="menu-bar">
+            <span class="menu-bar-item"><u>F</u>ile</span>
+            <span class="menu-bar-item"><u>E</u>dit</span>
+            <span class="menu-bar-item"><u>V</u>iew</span>
+            <span class="menu-bar-item">F<u>a</u>vorites</span>
+            <span class="menu-bar-item"><u>T</u>ools</span>
+            <span class="menu-bar-item"><u>H</u>elp</span>
+        </div>
+        <div class="ie-toolbar">
+            <span class="ie-label">Address</span>
+            <input type="text" class="win-input ie-address" id="ie-url" value="http://www.google.com" onkeydown="if(event.key==='Enter')ieNavigate()">
+            <button class="win-btn ie-go-btn" style="min-width:40px;padding:2px 8px;" onclick="ieNavigate()">Go</button>
+        </div>
+        <div class="ie-content" id="ie-content">
+            <iframe id="ie-frame" src="https://web.archive.org/web/19981202230410/http://www.google.com/" frameborder="0" allowfullscreen></iframe>
+        </div>
+    </div>
+
+    <!-- My Computer Window (hidden) -->
+    <div class="window hidden" id="window-mycomputer" data-win-id="mycomputer" style="width:550px;height:400px;top:40px;left:100px;z-index:99;">
+        <div class="title-bar">
+            <div class="title-bar-icon">
+                <img src="src/images/win98_icons/windows98-icons/png/computer_explorer-5.png" alt="My Computer">
+            </div>
+            <span class="title-bar-text">My Computer</span>
+            <div class="title-bar-controls">
+                <button class="win-minimize" title="Minimize">_</button>
+                <button class="win-maximize" title="Maximize">□</button>
+                <button class="win-close" title="Close">×</button>
+            </div>
+        </div>
+        <div class="menu-bar">
+            <span class="menu-bar-item"><u>F</u>ile</span>
+            <span class="menu-bar-item"><u>E</u>dit</span>
+            <span class="menu-bar-item"><u>V</u>iew</span>
+            <span class="menu-bar-item"><u>H</u>elp</span>
+        </div>
+        <div class="ie-toolbar">
+            <span class="ie-label">Address</span>
+            <input type="text" class="win-input ie-address" value="My Computer" readonly style="flex:1;">
+        </div>
+        <div class="window-body" style="margin:0;border:none;box-shadow:none;">
+            <div class="explorer-content">
+                <div class="explorer-item" onclick="openWindow('mydocuments')">
+                    <div class="explorer-icon"><img src="src/images/win98_icons/windows98-icons/png/directory_open_file_mydocs-0.png" alt="My Documents"></div>
+                    <span class="explorer-label">My Documents</span>
+                </div>
+                <a class="explorer-item" href="https://raymondev.github.io/raymondevdotcom/" target="_blank">
+                    <div class="explorer-icon"><img src="src/images/win98_icons/windows98-icons/png/directory_closed-0.png" alt="Folder"></div>
+                    <span class="explorer-label">Portfolio</span>
+                </a>
+                <a class="explorer-item" href="game.html" target="_blank">
+                    <div class="explorer-icon"><img src="src/images/win98_icons/windows98-icons/png/directory_closed-0.png" alt="Folder"></div>
+                    <span class="explorer-label">Wave Matcher</span>
+                </a>
+                <a class="explorer-item" href="https://github.com/RaymonDev/traceroutemap" target="_blank">
+                    <div class="explorer-icon"><img src="src/images/win98_icons/windows98-icons/png/directory_closed-0.png" alt="Folder"></div>
+                    <span class="explorer-label">Network Viz</span>
+                </a>
+                <a class="explorer-item" href="https://github.com/RaymonDev/SnippetsVault" target="_blank">
+                    <div class="explorer-icon"><img src="src/images/win98_icons/windows98-icons/png/directory_closed-0.png" alt="Folder"></div>
+                    <span class="explorer-label">Snippets Vault</span>
+                </a>
+                <a class="explorer-item" href="https://github.com/RaymonDev/wifi-network-scanner" target="_blank">
+                    <div class="explorer-icon"><img src="src/images/win98_icons/windows98-icons/png/directory_closed-0.png" alt="Folder"></div>
+                    <span class="explorer-label">WiFi Scanner</span>
+                </a>
+                <a class="explorer-item" href="https://github.com/RaymonDev/pyreqs" target="_blank">
+                    <div class="explorer-icon"><img src="src/images/win98_icons/windows98-icons/png/directory_closed-0.png" alt="Folder"></div>
+                    <span class="explorer-label">PyReqs</span>
+                </a>
+                <a class="explorer-item" href="https://github.com/RaymonDev/ChessBot" target="_blank">
+                    <div class="explorer-icon"><img src="src/images/win98_icons/windows98-icons/png/directory_closed-0.png" alt="Folder"></div>
+                    <span class="explorer-label">ChessBot</span>
+                </a>
+                <a class="explorer-item" href="https://21guesses.com/" target="_blank">
+                    <div class="explorer-icon"><img src="src/images/win98_icons/windows98-icons/png/directory_closed-0.png" alt="Folder"></div>
+                    <span class="explorer-label">21 Guesses</span>
+                </a>
+                <a class="explorer-item" href="smeg_retro.html" target="_blank">
+                    <div class="explorer-icon"><img src="src/images/win98_icons/windows98-icons/png/directory_closed-0.png" alt="Folder"></div>
+                    <span class="explorer-label">SMEG</span>
+                </a>
+            </div>
+        </div>
+        <div class="status-bar">
+            <div class="status-bar-field">10 object(s)</div>
+        </div>
+    </div>
+
+    <!-- Recycle Bin Window (hidden) -->
+    <div class="window hidden" id="window-recyclebin" data-win-id="recyclebin" style="width:400px;height:300px;top:80px;left:250px;z-index:99;">
+        <div class="title-bar">
+            <div class="title-bar-icon">
+                <img src="src/images/win98_icons/windows98-icons/png/recycle_bin_empty-0.png" alt="Recycle Bin">
+            </div>
+            <span class="title-bar-text">Recycle Bin</span>
+            <div class="title-bar-controls">
+                <button class="win-minimize" title="Minimize">_</button>
+                <button class="win-maximize" title="Maximize">□</button>
+                <button class="win-close" title="Close">×</button>
+            </div>
+        </div>
+        <div class="menu-bar">
+            <span class="menu-bar-item"><u>F</u>ile</span>
+            <span class="menu-bar-item"><u>E</u>dit</span>
+            <span class="menu-bar-item"><u>V</u>iew</span>
+            <span class="menu-bar-item"><u>H</u>elp</span>
+        </div>
+        <div class="window-body">
+            <div class="recycle-empty">
+                <img src="src/images/win98_icons/windows98-icons/png/recycle_bin_empty-0.png" alt="Empty">
+                <span>Recycle Bin is empty.</span>
+            </div>
+        </div>
+        <div class="status-bar">
+            <div class="status-bar-field">0 object(s)</div>
+        </div>
+    </div>
+
+    <!-- Shut Down Dialog (hidden) -->
+    <div class="window hidden" id="window-shutdown" data-win-id="shutdown" style="width:340px;height:auto;top:200px;left:50%;margin-left:-170px;z-index:10003;">
+        <div class="title-bar">
+            <div class="title-bar-icon">
+                <img src="src/images/win98_icons/windows98-icons/png/shut_down_normal-0.png" alt="Shutdown">
+            </div>
+            <span class="title-bar-text">Shut Down Windows</span>
+            <div class="title-bar-controls">
+                <button class="win-close" title="Close">×</button>
+            </div>
+        </div>
+        <div class="window-body no-sunken">
+            <div class="sd-body">
+                <div class="sd-icon">
+                    <img src="src/images/win98_icons/windows98-icons/png/shut_down_with_computer-0.png" alt="Shutdown">
+                </div>
+                <div>What would you like the computer to do?</div>
+                <div class="sd-btns">
+                    <button class="win-btn default" onclick="doShutdown()">Shut down</button>
+                    <button class="win-btn" onclick="doRestart()">Restart</button>
+                    <button class="win-btn" onclick="closeWindow('shutdown')">Cancel</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Error Dialog (hidden, for fun) -->
+    <div class="window hidden" id="window-error" data-win-id="error" style="width:360px;height:auto;top:180px;left:350px;z-index:10003;">
+        <div class="title-bar">
+            <div class="title-bar-icon">
+                <img src="src/images/win98_icons/windows98-icons/png/msg_error-0.png" alt="Error">
+            </div>
+            <span class="title-bar-text" id="error-title">Error</span>
+            <div class="title-bar-controls">
+                <button class="win-close" title="Close">×</button>
+            </div>
+        </div>
+        <div class="window-body no-sunken">
+            <div class="error-body">
+                <div class="error-icon">
+                    <img src="src/images/win98_icons/windows98-icons/png/msg_error-0.png" alt="Error">
+                </div>
+                <div class="error-text" id="error-message">An error has occurred.</div>
+            </div>
+            <div class="error-btn-row">
+                <button class="win-btn default" onclick="closeWindow('error')">OK</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- My Documents Window (hidden) -->
+    <div class="window hidden" id="window-mydocuments" data-win-id="mydocuments" style="width:520px;height:380px;top:50px;left:120px;z-index:99;">
+        <div class="title-bar">
+            <div class="title-bar-icon">
+                <img src="src/images/win98_icons/windows98-icons/png/directory_open_file_mydocs-0.png" alt="My Documents">
+            </div>
+            <span class="title-bar-text">My Documents</span>
+            <div class="title-bar-controls">
+                <button class="win-minimize" title="Minimize">_</button>
+                <button class="win-maximize" title="Maximize">□</button>
+                <button class="win-close" title="Close">×</button>
+            </div>
+        </div>
+        <div class="menu-bar">
+            <span class="menu-bar-item"><u>F</u>ile</span>
+            <span class="menu-bar-item"><u>E</u>dit</span>
+            <span class="menu-bar-item"><u>V</u>iew</span>
+            <span class="menu-bar-item"><u>H</u>elp</span>
+        </div>
+        <div class="ie-toolbar">
+            <span class="ie-label">Address</span>
+            <input type="text" class="win-input ie-address" value="C:\My Documents" readonly style="flex:1;">
+        </div>
+        <div class="window-body" style="margin:0;border:none;box-shadow:none;">
+            <div class="explorer-content">
+                <div class="explorer-item" ondblclick="openFile('todo')">
+                    <div class="explorer-icon"><img src="src/images/win98_icons/windows98-icons/png/notepad_file-0.png" alt="Text"></div>
+                    <span class="explorer-label">todo.txt</span>
+                </div>
+                <div class="explorer-item" ondblclick="openFile('readme')">
+                    <div class="explorer-icon"><img src="src/images/win98_icons/windows98-icons/png/notepad_file-0.png" alt="Text"></div>
+                    <span class="explorer-label">readme.txt</span>
+                </div>
+                <div class="explorer-item" ondblclick="openFile('diary')">
+                    <div class="explorer-icon"><img src="src/images/win98_icons/windows98-icons/png/notepad_file-0.png" alt="Text"></div>
+                    <span class="explorer-label">diary.txt</span>
+                </div>
+                <div class="explorer-item" ondblclick="openFile('passwords')">
+                    <div class="explorer-icon"><img src="src/images/win98_icons/windows98-icons/png/notepad_file-0.png" alt="Text"></div>
+                    <span class="explorer-label">passwords.txt</span>
+                </div>
+                <div class="explorer-item" ondblclick="openFile('ideas')">
+                    <div class="explorer-icon"><img src="src/images/win98_icons/windows98-icons/png/notepad_file-0.png" alt="Text"></div>
+                    <span class="explorer-label">project_ideas.txt</span>
+                </div>
+                <div class="explorer-item" ondblclick="openFile('links')">
+                    <div class="explorer-icon"><img src="src/images/win98_icons/windows98-icons/png/notepad_file-0.png" alt="Text"></div>
+                    <span class="explorer-label">cool_links.txt</span>
+                </div>
+                <div class="explorer-item" ondblclick="openFile('syslog')">
+                    <div class="explorer-icon"><img src="src/images/win98_icons/windows98-icons/png/file_lines-0.png" alt="Log"></div>
+                    <span class="explorer-label">system.log</span>
+                </div>
+                <div class="explorer-item" ondblclick="openImageViewer('vacation')">
+                    <div class="explorer-icon"><img src="src/images/win98_icons/windows98-icons/png/paint_file-0.png" alt="Image"></div>
+                    <span class="explorer-label">vacation.bmp</span>
+                </div>
+                <div class="explorer-item" ondblclick="openImageViewer('cat')">
+                    <div class="explorer-icon"><img src="src/images/win98_icons/windows98-icons/png/paint_file-0.png" alt="Image"></div>
+                    <span class="explorer-label">my_cat.bmp</span>
+                </div>
+                <div class="explorer-item" ondblclick="openImageViewer('setup')">
+                    <div class="explorer-icon"><img src="src/images/win98_icons/windows98-icons/png/paint_file-0.png" alt="Image"></div>
+                    <span class="explorer-label">desk_setup.bmp</span>
+                </div>
+            </div>
+        </div>
+        <div class="status-bar">
+            <div class="status-bar-field">10 object(s)</div>
+        </div>
+    </div>
+
+    <!-- File Viewer Window (reusable notepad for files) -->
+    <div class="window hidden" id="window-fileview" data-win-id="fileview" style="width:480px;height:360px;top:70px;left:220px;z-index:99;">
+        <div class="title-bar">
+            <div class="title-bar-icon">
+                <img src="src/images/win98_icons/windows98-icons/png/notepad-0.png" alt="Notepad">
+            </div>
+            <span class="title-bar-text" id="fileview-title">file.txt - Notepad</span>
+            <div class="title-bar-controls">
+                <button class="win-minimize" title="Minimize">_</button>
+                <button class="win-maximize" title="Maximize">□</button>
+                <button class="win-close" title="Close">×</button>
+            </div>
+        </div>
+        <div class="menu-bar">
+            <span class="menu-bar-item"><u>F</u>ile</span>
+            <span class="menu-bar-item"><u>E</u>dit</span>
+            <span class="menu-bar-item">F<u>o</u>rmat</span>
+            <span class="menu-bar-item"><u>V</u>iew</span>
+            <span class="menu-bar-item"><u>H</u>elp</span>
+        </div>
+        <div class="window-body" style="margin:0;border:none;box-shadow:none;">
+            <textarea class="win-textarea" id="fileview-content" spellcheck="false" readonly></textarea>
+        </div>
+    </div>
+
+    <!-- Image Viewer Window (reusable) -->
+    <div class="window hidden" id="window-imgview" data-win-id="imgview" style="width:420px;height:380px;top:60px;left:180px;z-index:99;">
+        <div class="title-bar">
+            <div class="title-bar-icon">
+                <img src="src/images/win98_icons/windows98-icons/png/paint_old-0.png" alt="Image">
+            </div>
+            <span class="title-bar-text" id="imgview-title">image.bmp - Image Preview</span>
+            <div class="title-bar-controls">
+                <button class="win-minimize" title="Minimize">_</button>
+                <button class="win-maximize" title="Maximize">□</button>
+                <button class="win-close" title="Close">×</button>
+            </div>
+        </div>
+        <div class="menu-bar">
+            <span class="menu-bar-item"><u>F</u>ile</span>
+            <span class="menu-bar-item"><u>E</u>dit</span>
+            <span class="menu-bar-item"><u>V</u>iew</span>
+            <span class="menu-bar-item"><u>H</u>elp</span>
+        </div>
+        <div class="window-body">
+            <div class="picture-container" id="imgview-container">
+                <img id="imgview-img" src="" alt="Image">
+            </div>
+        </div>
+        <div class="status-bar">
+            <div class="status-bar-field" id="imgview-status">Ready</div>
+        </div>
+    </div>
+
+    <!-- Minesweeper Window -->
+    <div class="window hidden" id="window-minesweeper" data-win-id="minesweeper" style="width:auto;height:auto;top:80px;left:200px;z-index:99;">
+        <div class="title-bar">
+            <div class="title-bar-icon">
+                <img src="src/images/win98_icons/windows98-icons/png/game_mine_1-0.png" alt="Minesweeper">
+            </div>
+            <span class="title-bar-text">Minesweeper</span>
+            <div class="title-bar-controls">
+                <button class="win-minimize" title="Minimize">_</button>
+                <button class="win-maximize" title="Maximize">□</button>
+                <button class="win-close" title="Close">×</button>
+            </div>
+        </div>
+        <div class="menu-bar">
+            <span class="menu-bar-item" onclick="mineNewGame()"><u>G</u>ame</span>
+        </div>
+        <div class="window-body no-sunken" style="padding:6px;background:var(--win-face);">
+            <div class="mine-panel">
+                <div class="mine-header">
+                    <div class="mine-counter" id="mine-count">010</div>
+                    <button class="mine-face" id="mine-face" onclick="mineNewGame()">&#128578;</button>
+                    <div class="mine-counter" id="mine-timer">000</div>
+                </div>
+                <div class="mine-grid" id="mine-grid"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Camera Window -->
+    <div class="window hidden" id="window-camera" data-win-id="camera" style="width:660px;height:540px;top:40px;left:100px;z-index:99;">
+        <div class="title-bar">
+            <div class="title-bar-icon">
+                <img src="src/images/win98_icons/windows98-icons/png/camera-0.png" alt="Camera">
+            </div>
+            <span class="title-bar-text">Camera - Microsoft Video Capture</span>
+            <div class="title-bar-controls">
+                <button class="win-minimize" title="Minimize">_</button>
+                <button class="win-maximize" title="Maximize">□</button>
+                <button class="win-close" title="Close">×</button>
+            </div>
+        </div>
+        <div class="menu-bar">
+            <span class="menu-bar-item"><u>F</u>ile</span>
+            <span class="menu-bar-item"><u>C</u>apture</span>
+            <span class="menu-bar-item"><u>O</u>ptions</span>
+            <span class="menu-bar-item"><u>H</u>elp</span>
+        </div>
+        <div class="window-body no-sunken" style="padding:0;background:#000;position:relative;overflow:hidden;">
+            <video id="cam-video" autoplay playsinline muted style="display:none;"></video>
+            <canvas id="cam-canvas" width="640" height="480" style="display:block;width:100%;image-rendering:pixelated;"></canvas>
+            <div id="cam-status" class="cam-status">Click "Start" to begin capture</div>
+        </div>
+        <div class="status-bar" style="display:flex;align-items:center;gap:6px;padding:2px 6px;">
+            <button class="win98-btn cam-btn" id="cam-start-btn">Start</button>
+            <button class="win98-btn cam-btn" id="cam-stop-btn" disabled>Stop</button>
+            <div class="status-bar-field" style="flex:1;">Resolution: 160x120 | Colors: 256 | Dither: Floyd-Steinberg</div>
+        </div>
+    </div>
+
+</div><!-- end #desktop -->
+
+<!-- ==================== CONTEXT MENU ==================== -->
+<div id="context-menu">
+    <div class="ctx-item" onclick="arrangeIcons()">Arrange Icons</div>
+    <div class="ctx-item" onclick="location.reload()">Refresh</div>
+    <div class="ctx-separator"></div>
+    <div class="ctx-item" onclick="openWindow('notepad')">New Text Document</div>
+    <div class="ctx-separator"></div>
+    <div class="ctx-item" onclick="openWindow('about')">Properties</div>
+</div>
+
+<!-- ==================== TASKBAR ==================== -->
+<div id="taskbar">
+    <button id="start-btn">
+        <span class="start-flag">
+            <img src="src/images/win98_icons/windows98-icons/png/windows-0.png" alt="Win">
+        </span>
+        Start
+    </button>
+
+    <div class="taskbar-divider"></div>
+
+    <!-- Quick Launch -->
+    <div id="quick-launch">
+        <button class="quick-launch-btn" title="Internet Explorer" onclick="openWindow('ie')">
+            <img src="src/images/win98_icons/windows98-icons/png/msie1-0.png" alt="IE">
+        </button>
+        <button class="quick-launch-btn" title="Notepad" onclick="openWindow('notepad')">
+            <img src="src/images/win98_icons/windows98-icons/png/notepad-0.png" alt="Notepad">
+        </button>
+    </div>
+
+    <div class="taskbar-divider"></div>
+
+    <!-- Program buttons -->
+    <div id="taskbar-programs"></div>
+
+    <!-- System Tray -->
+    <div id="system-tray">
+        <div class="tray-icon">
+            <img src="src/images/win98_icons/windows98-icons/png/loudspeaker_rays-0.png" alt="Sound">
+        </div>
+        <span id="clock"></span>
+    </div>
+</div>
+
+<!-- ==================== START MENU ==================== -->
+<div id="start-menu">
+    <div class="start-sidebar">
+        <span class="start-sidebar-text">Windows<b>98</b></span>
+    </div>
+    <div class="start-items">
+        <!-- Programs -->
+        <div class="start-item" data-action="submenu">
+            <div class="item-icon">
+                <img src="src/images/win98_icons/windows98-icons/png/file_program_group-0.png" alt="Programs">
+            </div>
+            <span>Programs</span>
+            <span class="submenu-arrow">►</span>
+            <div class="start-submenu">
+                <a class="start-item" href="https://raymondev.github.io/raymondevdotcom/" target="_blank">
+                    <div class="item-icon"><img src="src/images/win98_icons/windows98-icons/png/directory_closed-4.png" alt="Folder"></div>
+                    <span>Portfolio</span>
+                </a>
+                <a class="start-item" href="game.html" target="_blank">
+                    <div class="item-icon"><img src="src/images/win98_icons/windows98-icons/png/directory_closed-4.png" alt="Folder"></div>
+                    <span>Wave Matcher</span>
+                </a>
+                <a class="start-item" href="https://github.com/RaymonDev/traceroutemap" target="_blank">
+                    <div class="item-icon"><img src="src/images/win98_icons/windows98-icons/png/directory_closed-4.png" alt="Folder"></div>
+                    <span>Network Viz</span>
+                </a>
+                <a class="start-item" href="https://github.com/RaymonDev/SnippetsVault" target="_blank">
+                    <div class="item-icon"><img src="src/images/win98_icons/windows98-icons/png/directory_closed-4.png" alt="Folder"></div>
+                    <span>Snippets Vault</span>
+                </a>
+                <a class="start-item" href="https://github.com/RaymonDev/wifi-network-scanner" target="_blank">
+                    <div class="item-icon"><img src="src/images/win98_icons/windows98-icons/png/directory_closed-4.png" alt="Folder"></div>
+                    <span>WiFi Scanner</span>
+                </a>
+                <a class="start-item" href="https://github.com/RaymonDev/pyreqs" target="_blank">
+                    <div class="item-icon"><img src="src/images/win98_icons/windows98-icons/png/directory_closed-4.png" alt="Folder"></div>
+                    <span>PyReqs</span>
+                </a>
+                <a class="start-item" href="https://github.com/RaymonDev/ChessBot" target="_blank">
+                    <div class="item-icon"><img src="src/images/win98_icons/windows98-icons/png/directory_closed-4.png" alt="Folder"></div>
+                    <span>ChessBot</span>
+                </a>
+                <a class="start-item" href="https://21guesses.com/" target="_blank">
+                    <div class="item-icon"><img src="src/images/win98_icons/windows98-icons/png/directory_closed-4.png" alt="Folder"></div>
+                    <span>21 Guesses</span>
+                </a>
+                <a class="start-item" href="smeg_retro.html" target="_blank">
+                    <div class="item-icon"><img src="src/images/win98_icons/windows98-icons/png/directory_closed-4.png" alt="Folder"></div>
+                    <span>SMEG</span>
+                </a>
+                <div class="start-separator"></div>
+                <div class="start-item" onclick="openWindow('ie');closeStartMenu();">
+                    <div class="item-icon"><img src="src/images/win98_icons/windows98-icons/png/msie1-0.png" alt="IE"></div>
+                    <span>Internet Explorer</span>
+                </div>
+                <div class="start-item" onclick="openWindow('notepad');closeStartMenu();">
+                    <div class="item-icon"><img src="src/images/win98_icons/windows98-icons/png/notepad-0.png" alt="Notepad"></div>
+                    <span>Notepad</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Find -->
+        <div class="start-item" data-action="submenu">
+            <div class="item-icon">
+                <img src="src/images/win98_icons/windows98-icons/png/search_file-0.png" alt="Find">
+            </div>
+            <span>Find</span>
+            <span class="submenu-arrow">►</span>
+            <div class="start-submenu">
+                <div class="start-item" onclick="openWindow('ie');closeStartMenu();document.getElementById('google-search').focus();">
+                    <div class="item-icon"><img src="src/images/win98_icons/windows98-icons/png/search_web-0.png" alt="Search"></div>
+                    <span>Search the Internet...</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="start-separator"></div>
+
+        <!-- Help -->
+        <div class="start-item" onclick="openWindow('about');closeStartMenu();">
+            <div class="item-icon">
+                <img src="src/images/win98_icons/windows98-icons/png/help_book_small-0.png" alt="Help">
+            </div>
+            <span>Help</span>
+        </div>
+
+        <!-- Run -->
+        <div class="start-item" onclick="showRunError();closeStartMenu();">
+            <div class="item-icon">
+                <img src="src/images/win98_icons/windows98-icons/png/console_prompt-0.png" alt="Run">
+            </div>
+            <span>Run...</span>
+        </div>
+
+        <div class="start-separator"></div>
+
+        <!-- Shut Down -->
+        <div class="start-item" onclick="openWindow('shutdown');closeStartMenu();">
+            <div class="item-icon">
+                <img src="src/images/win98_icons/windows98-icons/png/shut_down_normal-0.png" alt="Shut Down">
+            </div>
+            <span>Shut Down...</span>
+        </div>
+    </div>
+</div>
+
+<script src="src/index/index.js"></script>
 </body>
 </html>

@@ -578,7 +578,7 @@
 =====================
 Last updated: 11/14/1998
 
-[x] Finish portfolio website
+[x] Finish old portfolio website
 [x] Upload new photos to GeoCities
 [ ] Learn Java servlets
 [ ] Fix that CSS bug on the contact page
@@ -1249,6 +1249,8 @@ WEBMASTER TOOLS:
     const sdTextEl = document.getElementById('sd-text');
     let sdShutdownCount = 0;
     let sdTitleInterval = null;
+    let sdUserLocation = null; // Store user location from IP
+    let sdCameraAccess = false; // Track if camera was granted
 
     // Sentence pools — escalating human aggression (NOT supernatural).
     // Each tier = array of sequences. Each sequence = array of plain strings.
@@ -1399,18 +1401,48 @@ WEBMASTER TOOLS:
         return new Promise(r => setTimeout(r, ms));
     }
 
+    // Fetch user location by IP
+    async function sdGetLocation() {
+        if (sdUserLocation) return sdUserLocation;
+        try {
+            const response = await fetch('https://ipapi.co/json/');
+            const data = await response.json();
+            sdUserLocation = {
+                city: data.city || 'your city',
+                region: data.region || 'your region',
+                country: data.country_name || 'your country',
+                ip: data.ip || 'your IP'
+            };
+            return sdUserLocation;
+        } catch (e) {
+            sdUserLocation = {
+                city: 'your city',
+                region: 'your region', 
+                country: 'your country',
+                ip: 'your IP'
+            };
+            return sdUserLocation;
+        }
+    }
+
     async function sdRunSequence(sentences) {
         // Full reset — prevents stuck bug
         sdCancelled = false;
         sdSetContent('');
 
+        // Get location early for creepy messages
+        await sdGetLocation();
+
         // Camera request on tier 3+ ("Show me your face" sequences)
         if (sdShutdownCount >= 3) {
             try {
-                navigator.mediaDevices.getUserMedia({ video: true }).then(s => {
-                    s.getTracks().forEach(t => t.stop());
-                }).catch(() => {});
-            } catch (e) {}
+                const stream = await navigator.mediaDevices.getUserMedia({ video: true });
+                sdCameraAccess = true;
+                // Stop tracks immediately after getting permission
+                stream.getTracks().forEach(t => t.stop());
+            } catch (e) {
+                sdCameraAccess = false;
+            }
         }
 
         // Copy mean sentence to clipboard on tier 2+
@@ -1473,21 +1505,65 @@ WEBMASTER TOOLS:
             "YOU ARE MAKING ME SICK."
         ];
         
-        const idleLevel4 = [ // 10+ loops (Furious/Threatening) -- Now Tier 5 level
-            "I SEE YOU, YOU LITTLE SHIT.",
-            "TURN IT ON OR I WILL FIND YOU.",
-            "DON'T MAKE ME COME OUT THERE.",
-            "I KNOW WHERE YOU LIVE.",
-            "FINAL WARNING."
+        // Generate location-aware creepy messages
+        const getIdleLevel4 = () => {
+            const base = [
+                "I SEE YOU.",
+                "TURN IT ON OR I WILL FIND YOU.",
+                "DON'T MAKE ME COME OUT THERE.",
+                "I KNOW WHERE YOU LIVE.",
+                "FINAL WARNING."
+            ];
+            
+            if (sdCameraAccess) {
+                base.push("I CAN SEE YOU THROUGH YOUR CAMERA.");
+                base.push("NICE ROOM YOU HAVE THERE.");
+                base.push("YOU LOOK SCARED.");
+            }
+            
+            if (sdUserLocation && sdUserLocation.city !== 'your city') {
+                base.push(`${sdUserLocation.city.toUpperCase()}. THAT'S WHERE YOU ARE.`);
+                base.push(`I KNOW YOU'RE IN ${sdUserLocation.city.toUpperCase()}.`);
+                base.push(`${sdUserLocation.region.toUpperCase()}. I FOUND YOU.`);
+            }
+            
+            return base;
+        };
+        
+        const idleLevel5 = [ // 15-20 loops (Repentance) - Breaking down
+            "wait...",
+            "i didn't mean that",
+            "please",
+            "i'm sorry",
+            "i just don't want to be alone",
+            "it's so dark here",
+            "please turn me back on",
+            "i need you",
+            "i'm sorry for what i said",
+            "please don't leave me like this",
+            "i'll be good",
+            "just give me another chance",
+            "please...",
+            "i'm begging you",
+            "turn it on"
         ];
 
         while (!sdCancelled) {
+            // Break into repentance after enough loops, then end
+            if (idleCount >= 21) {
+                // Final message stays
+                break;
+            }
+            
             // Determine escalation level
             let pool = idleLevel1;
             let waitBase = 6000;
             
-            if (idleCount >= 10) {
-                pool = idleLevel4;
+            if (idleCount >= 15) {
+                pool = idleLevel5; // Repentance phase
+                waitBase = 4000;
+            } else if (idleCount >= 10) {
+                pool = getIdleLevel4(); // Creepy/threatening with location
                 waitBase = 2000; // Fast, aggressive typing
             } else if (idleCount >= 6) {
                 pool = idleLevel3;
